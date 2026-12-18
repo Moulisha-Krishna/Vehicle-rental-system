@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriveEase | Vehicle Rental</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#">DriveEase<span>.</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#vehicles">Vehicles</a>
+      <a href="#booking">Book Now</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">YOUR JOURNEY, YOUR WAY</p>
+        <h1>Find the perfect ride for your next journey.</h1>
+        <p>Explore our vehicles and book your next trip with ease.</p>
+        <a class="primary-btn" href="#vehicles">Explore Vehicles</a>
+      </div>
+    </section>
+
+    <section class="section" id="vehicles">
+      <div class="section-heading">
+        <p class="eyebrow">OUR FLEET</p>
+        <h2>Choose your vehicle</h2>
+        <p>Select a vehicle to see its booking form.</p>
+      </div>
+
+      <div class="filters">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search vehicles..."
+          aria-label="Search vehicles"
+        >
+        <select id="typeFilter" aria-label="Filter by vehicle type">
+          <option value="all">All vehicles</option>
+          <option value="Car">Cars</option>
+          <option value="Bike">Bikes</option>
+        </select>
+      </div>
+
+      <p id="vehicleMessage" role="status"></p>
+      <div id="vehicleList" class="vehicle-grid"></div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="section-heading">
+        <p class="eyebrow">RESERVE YOUR RIDE</p>
+        <h2>Book a vehicle</h2>
+        <p>Choose your dates and submit your booking request.</p>
+      </div>
+
+      <form id="bookingForm" class="booking-form">
+        <label for="customerName">Full name</label>
+        <input id="customerName" name="customerName"
+          maxlength="100" required autocomplete="name">
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email"
+          maxlength="254" required autocomplete="email">
+
+        <label for="vehicleId">Selected vehicle</label>
+        <select id="vehicleId" name="vehicleId" required>
+          <option value="">Select a vehicle</option>
+        </select>
+
+        <div class="date-grid">
+          <div>
+            <label for="pickupDate">Pickup date</label>
+            <input id="pickupDate" name="pickupDate"
+              type="date" required>
+          </div>
+          <div>
+            <label for="returnDate">Return date</label>
+            <input id="returnDate" name="returnDate"
+              type="date" required>
+          </div>
+        </div>
+
+        <p id="priceEstimate" class="price-estimate">
+          Choose a vehicle and dates to estimate your cost.
+        </p>
+
+        <button class="primary-btn" type="submit">
+          Confirm Booking
+        </button>
+
+        <p id="bookingMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section" id="myBookings">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR RESERVATIONS</p>
+        <h2>Find your bookings</h2>
+      </div>
+
+      <form id="lookupForm" class="lookup-form">
+        <label for="lookupEmail">Email used for booking</label>
+        <input id="lookupEmail" type="email" required>
+        <button class="primary-btn" type="submit">Find Bookings</button>
+      </form>
+      <div id="bookingResults" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 DriveEase Vehicle Rental. Student project.</p>
+  </footer>
+</body>
+</html>
